@@ -1,4 +1,4 @@
-# DarkLink Services - Desktop Application
+# DarkLinca Services - Desktop Application
 
 Aplicación de escritorio moderna y completa con gestor de juegos, optimizador de sistema, descargador multimedia y búsqueda web integrada. Con sistema de autenticación Premium para desbloquear todas las funciones avanzadas.
 
@@ -13,6 +13,7 @@ Aplicación de escritorio moderna y completa con gestor de juegos, optimizador d
 - **🎬 Video Player** - Reproductor multimedia integrado con visualizador de ondas
 - **💬 Contact** - Centro de soporte y contacto
 - **🔐 Premium System** - Sistema de autenticación KeyAuth con licencias PRO
+- **🛠️ Developer Tools** - Muchas herramientas que nos facilitaran tareas y seguridad
 - **🎨 Modern UI** - Interfaz oscura con efectos visuales animados y partículas de fondo
 - **⚡ Responsive Design** - Botones dinámicos, animaciones suaves y seguimiento del ratón
 
