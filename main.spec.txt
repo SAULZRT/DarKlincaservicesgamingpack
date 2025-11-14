@@ -1,0 +1,101 @@
+# -*- mode: python ; coding: utf-8 -*-
+from PyInstaller.utils.hooks import collect_all
+import os
+
+# Obtener la ruta del directorio donde está este archivo .spec
+spec_dir = os.path.dirname(os.path.abspath(SPEC))
+project_root = os.path.dirname(spec_dir)
+
+# Configurar los datos (recursos) a incluir con rutas absolutas
+datas = []
+
+# Icono desde assets
+ico_path = os.path.join(project_root, 'assets', 'DarKlinca_services.ico')
+if os.path.exists(ico_path):
+    datas.append((ico_path, 'assets'))
+
+# PNG desde src
+png_path = os.path.join(spec_dir, 'DarKlinca_services.png')
+if os.path.exists(png_path):
+    datas.append((png_path, 'assets'))
+
+# GIF desde la raíz del proyecto
+gif_root = os.path.join(project_root, 'DarKlinca.gif')
+if os.path.exists(gif_root):
+    datas.append((gif_root, 'assets'))
+
+# GIF desde src también (por si acaso)
+gif_src = os.path.join(spec_dir, 'DarKlinca_services2.gif')
+if os.path.exists(gif_src):
+    datas.append((gif_src, 'assets'))
+
+# GIF desde src también (por si acaso)
+gif_src = os.path.join(spec_dir, 'DarKlinca.gif')
+if os.path.exists(gif_src):
+    datas.append((gif_src, 'assets'))
+
+
+# Iconos de pestañas desde src
+youtube_ico = os.path.join(spec_dir, 'youtube.ico')
+if os.path.exists(youtube_ico):
+    datas.append((youtube_ico, '.'))
+
+discord_ico = os.path.join(spec_dir, 'discord.ico')
+if os.path.exists(discord_ico):
+    datas.append((discord_ico, '.'))
+
+chrome_gif = os.path.join(spec_dir, 'chrome.gif')
+if os.path.exists(chrome_gif):
+    datas.append((chrome_gif, '.'))
+
+# Configuración de juegos
+games_config_src = os.path.join(spec_dir, 'games_config.json')
+if os.path.exists(games_config_src):
+    datas.append((games_config_src, '.'))
+
+games_config_root = os.path.join(project_root, 'games_config.json')
+if os.path.exists(games_config_root):
+    datas.append((games_config_root, '.'))
+
+binaries = []
+hiddenimports = ['PyQt6', 'yt_dlp', 'selenium', 'bs4', 'wmi']
+tmp_ret = collect_all('PyQt6')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+
+
+a = Analysis(
+    ['main.py'],
+    pathex=[],
+    binaries=binaries,
+    datas=datas,
+    hiddenimports=hiddenimports,
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=[],
+    noarchive=False,
+    optimize=0,
+)
+pyz = PYZ(a.pure)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    a.binaries,
+    a.datas,
+    [],
+    name='main',
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=True,
+    upx_exclude=[],
+    runtime_tmpdir=None,
+    console=False,
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+    icon=os.path.join(project_root, 'assets', 'DarKlinca_services.ico') if os.path.exists(os.path.join(project_root, 'assets', 'DarKlinca_services.ico')) else None,
+)

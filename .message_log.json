@@ -1,0 +1,28 @@
+{
+  "messages": [
+    {
+      "date": "2025-11-08",
+      "time": "2025-11-08T15:46:12.691796",
+      "email": "saul.sangon.1@gmail.com",
+      "asunto": "dasadd",
+      "hash": "641d689fa63cd0a8dcb4b13417679413eb50185b0efaba1f65e215bf01ef6e38",
+      "success": true
+    },
+    {
+      "date": "2025-11-09",
+      "time": "2025-11-09T01:43:31.895837",
+      "email": "saul.sangon.1@gmail.com",
+      "asunto": "saul",
+      "hash": "02875195e2a4417994447aad49a2fb105f9bdc82a6ef791dd8a25bdc6e96129e",
+      "success": true
+    },
+    {
+      "date": "2025-11-10",
+      "time": "2025-11-10T01:24:00.071668",
+      "email": "prueba@gmail.com",
+      "asunto": "sawda",
+      "hash": "76d7713c738fd5cc2f1fc5f2fc730941ed614feeb4bc333ccf96b9715d135b63",
+      "success": true
+    }
+  ]
+}

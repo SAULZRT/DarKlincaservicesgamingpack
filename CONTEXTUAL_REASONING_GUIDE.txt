@@ -1,0 +1,166 @@
+====================================================================
+ADVANCED CONTEXTUAL REASONER - GUIA DE USO
+====================================================================
+
+PROPOSITO:
+El módulo AdvancedContextualReasoner permite que el AI entienda 
+mejor el contexto y la intención detrás de múltiples preguntas 
+relacionadas dentro de una misma conversación.
+
+====================================================================
+COMO FUNCIONA:
+====================================================================
+
+1. DETECCION DE INTENCIONES (detect_action_intent)
+   - Identifica qué acción quiere hacer el usuario:
+     * delete (eliminar/borrar)
+     * create (crear/hacer)
+     * modify (cambiar/modificar)
+     * search (buscar/encontrar)
+     * copy (copiar/duplicar)
+     * move (mover/trasladar)
+     * backup (respaldar)
+     * compress (comprimir)
+   
+   Ejemplo:
+   "Quiero eliminar un archivo" -> Acción: DELETE
+   "Necesito modificar este archivo" -> Acción: MODIFY
+
+2. EXTRACCION DE DATOS (extract_data_fragments)
+   - Extrae información técnica del texto del usuario:
+     * Rutas de archivos (C:\Users\..., /home/user/...)
+     * Nombres de archivos (.txt, .pdf, etc.)
+     * Comandos (-h, --help, etc.)
+     * Ubicaciones mencionadas
+   
+   Ejemplo:
+   "Eliminar C:\Users\Documents\viejo.txt"
+   -> Ruta: C:\Users\Documents\viejo.txt
+
+3. RESOLUCION DE REFERENCIAS PRONOMINALES (resolve_pronoun_reference)
+   - Entiende cuando el usuario se refiere a cosas previas:
+   
+   Ejemplo de conversación:
+   User: "Quiero eliminar un archivo"
+   AI: "Entendido, ¿cuál archivo?"
+   User: "Ese de documentos"
+   -> El AI entiende que "ese" se refiere al archivo mencionado
+
+4. CONSTRUCCION DE CONTEXTO (build_contextual_understanding)
+   - Combina todo lo anterior para crear un contexto rico
+   - Memoriza entidades (archivos, rutas) para referencias futuras
+   - Mantiene un stack de contextos recientes (últimas 10 interacciones)
+
+5. ANALISIS DE FLUJO DE TAREAS (generate_enriched_response_context)
+   - Detecta si la conversación es:
+     * initial_contact: Primera mención de una tarea
+     * continuing_same_task: Refinando la misma tarea
+     * task_refinement: Mejorando detalles de la tarea
+     * task_transition: Cambiando a una nueva tarea
+
+====================================================================
+EJEMPLO PRACTICO:
+====================================================================
+
+CONVERSACION: Usuario quiere eliminar un archivo pero lo dice en pasos
+
+Mensaje 1: "Quiero eliminar un archivo"
+- Acción detectada: DELETE
+- Confianza: 60%
+- Contexto guardado
+
+Mensaje 2: "La ruta es C:\Users\Documents\viejo.txt"
+- Ruta extraída: C:\Users\Documents\viejo.txt
+- Conectado con acción anterior (DELETE)
+- El AI entiende: "Deseas eliminar C:\Users\Documents\viejo.txt"
+
+Mensaje 3: "Ese archivo no lo necesito"
+- Pronombre "ese" referido al archivo anterior
+- El AI lo resuelve automáticamente
+
+El AI ahora sabe exactamente qué archivo eliminar porque ha 
+conectado todas estas interacciones en el contexto.
+
+====================================================================
+INTEGRACION CON SUPERINTELIGENTAI:
+====================================================================
+
+El módulo está integrado en SuperInteligentAI:
+
+1. Se inicializa en __init__ como: self.contextual_reasoner
+
+2. En process_input() analiza cada entrada:
+   contextual_info = self.contextual_reasoner.build_contextual_understanding(...)
+
+3. En _generate_intelligent_response() usa el contexto para:
+   - Reconocer qué está intentando hacer
+   - Proporcionar respuestas más precisas
+   - Detectar referencias a interacciones previas
+
+====================================================================
+SOPORTE DE IDIOMAS:
+====================================================================
+
+El módulo soporta ESPAÑOL e INGLES de forma bilingüe:
+
+ESPAÑOL:
+  - Acciones: eliminar, borrar, crear, modificar, buscar, etc.
+  - Pronombres: ese, esa, eso, estos, estas, este, etc.
+
+INGLES:
+  - Actions: delete, create, modify, search, copy, etc.
+  - Pronouns: that, those, this, these, it, them, etc.
+
+====================================================================
+METODOS PRINCIPALES:
+====================================================================
+
+1. detect_action_intent(user_input, lang)
+   -> Retorna: (action_name, confidence_score) o None
+   
+2. extract_data_fragments(user_input)
+   -> Retorna: {paths, file_names, commands, locations}
+   
+3. build_contextual_understanding(user_input, lang)
+   -> Retorna: dict con análisis completo
+   
+4. get_task_summary(lang)
+   -> Retorna: Resumen legible de la tarea actual
+   
+5. generate_enriched_response_context()
+   -> Retorna: Contexto enriquecido con historial y entidades
+   
+6. reset_context()
+   -> Limpia todo el contexto (útil para nuevo tema)
+
+====================================================================
+CASOS DE USO:
+====================================================================
+
+1. Eliminar archivo en pasos:
+   "Quiero eliminar archivo" + "ruta es C:\file.txt" 
+   -> AI entiende ambas partes
+
+2. Respaldar datos:
+   "Necesito backup" + "de mis documentos" + "en D:\"
+   -> AI conecta el backup con archivos y destino
+
+3. Modificar y mover:
+   "Modifica este archivo" + "cámbialo de carpeta"
+   -> AI entiende que es el mismo archivo
+
+4. Búsquedas con contexto:
+   "Busca archivos grandes" + "en documentos" + "de 2024"
+   -> AI combina todos los criterios
+
+====================================================================
+NOTAS:
+====================================================================
+
+- El módulo mantiene máximo 10 contextos recientes
+- Las referencias pronominales se resuelven automáticamente
+- Se puede resetear el contexto con reset_context()
+- El análisis es en tiempo real sin afectar el rendimiento
+- Compatible con todas las características existentes del AI
+
+====================================================================
