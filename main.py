@@ -488,8 +488,8 @@ class DarkLinkApp(QMainWindow):
         self.follow_timer.start(16)
 
         self.keyauth_validator = KeyAuthValidator(
-            app_name="desktop app",
-            owner_id="cStTk14L7V",
+            app_name="",
+            owner_id="",
             version="1.0"
         )
         self.keyauth_validator.status_changed.connect(self.on_license_status_changed)
